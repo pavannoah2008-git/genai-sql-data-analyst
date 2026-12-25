@@ -11,8 +11,17 @@ st.write("Ask questions about your company's customers and orders in plain Engli
 # 2. Sidebar for API Key & Database Preview
 with st.sidebar:
     st.header("⚙️ Setup")
-    api_key = st.text_input("Enter your Gemini API Key:", type="password")
-    st.markdown("[Get a free API key here](https://google.com)")
+    if "GEMINI_API_KEY" in st.secrets:
+        api_key = st.secrets["GEMINI_API_KEY"]
+        st.success("✅ API Key loaded securely!")
+    else:
+        api_key = st.text_input("Enter your Gemini API Key:", type="password")
+        st.markdown("[Get a free API key here](https://google.com)")
+
+    st.divider()
+    st.subheader("📁 Database Tables")
+    st.code("""Customers (customer_id, name, city)
+Orders (order_id, customer_id, product, amount, order_date)""")
     
     st.divider()
     st.subheader("📁 Database Tables")
